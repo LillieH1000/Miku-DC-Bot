@@ -12,7 +12,7 @@ interface resData {
 
 const info = new SlashCommandBuilder()
     .setName("play")
-    .setDescription("Supports SoundCloud (Search & Url), Bandcamp (Url Only)")
+    .setDescription("Supports SoundCloud (Search & Url)")
     .setContexts([InteractionContextType.Guild])
     .addStringOption(option =>
         option.setName("query")
@@ -98,9 +98,8 @@ async function invoke(interaction: ChatInputCommandInteraction) {
 
     // Supported Regex Checks
 
-    const bandcampRegex: RegExp = /^(.*?)(?:bandcamp)\.com(.*)/
     const soundcloudRegex: RegExp = /^(.*?)(?:soundcloud)\.com(.*)/
-    if (!query.match(bandcampRegex) && !query.match(soundcloudRegex)) {
+    if (!query.match(soundcloudRegex)) {
         query = `scsearch:${query}`
     }
     
