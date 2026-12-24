@@ -7,7 +7,7 @@
 </div><br>
 
 **Features**:
-- Music Player, supports SoundCloud and Bandcamp.
+- Music Player, supports SoundCloud.
 - Twitter embed fix using Components v2 UI.
 - YouTube video info return (views, likes, dislikes).
 - Member join/leave info in the guild default system channel.
