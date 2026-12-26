@@ -24,7 +24,7 @@ function invoke(client: Client) {
         const messageContent: string = message.content.replace(/(\r|\n|\r\n|<|>)/gm, " ")
     
         for (const word of messageContent.split(" ")) {
-            const rx: RegExp = /^(.*?)bsky\.app\/profile\/([^\/\s?#]+)?\/post\/([^\/\s?#]+)?/m
+            const rx: RegExp = /^(.*?)(?:fxbsky|bsky)\.app\/profile\/([^\/\s?#]+)?\/post\/([^\/\s?#]+)?/m
             if (!word.match(rx)) continue
 
             const res: Response = await fetch(`https://api.fxbsky.app/2/status/${word.match(rx)?.[2]}/${word.match(rx)?.[3]}`)
