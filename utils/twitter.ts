@@ -55,7 +55,7 @@ function invoke(client: Client) {
                 new SeparatorBuilder()
             )
 
-            if (data.status.media && data.status.media.all) {
+            if (data.status.media && data.status.media.all && data.status.media.all.length > 0) {
                 const gallery: MediaGalleryBuilder = new MediaGalleryBuilder()
 
                 data.status.media.all.forEach(media => {
