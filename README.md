@@ -9,7 +9,7 @@
 **Invite**: [discord.com](https://discord.com/api/oauth2/authorize?client_id=1065377660303310859&permissions=8&scope=bot%20applications.commands)
 
 **Features**:
-- Twitter embed fix using Components v2 UI.
+- Bluesky and Twitter embed fix using Components v2 UI.
 - YouTube video info return (views, likes, dislikes).
 - Member join/leave info in the guild default system channel.
 
