@@ -1,7 +1,7 @@
 import { ActionRowBuilder, bold, ButtonBuilder, ButtonStyle, Client, ContainerBuilder, Events, MediaGalleryBuilder, MediaGalleryItemBuilder, MessageFlags, SectionBuilder, SeparatorBuilder, TextDisplayBuilder, ThumbnailBuilder } from "discord.js"
 
 interface resData {
-    tweet: {
+    status: {
         url: string
         text: string
         author: {
@@ -10,7 +10,7 @@ interface resData {
             avatar_url: string
         }
         media?: {
-            all: [{
+            all?: [{
                 url: string
             }]
         }
@@ -24,10 +24,10 @@ function invoke(client: Client) {
         const messageContent: string = message.content.replace(/(\r|\n|\r\n|<|>)/gm, " ")
     
         for (const word of messageContent.split(" ")) {
-            const rx: RegExp = /^(.*?)(?:fxtwitter|twitter|vxtwitter|x)\.com(.*)/gm
+            const rx: RegExp = /^(.*?)(?:fxtwitter|twitter|vxtwitter|x)\.com(\/[^\/\s?#]+)?\/status\/(.*)/gm
             if (!word.match(rx)) continue
 
-            const res: Response = await fetch(word.replace(rx, "$1api.fxtwitter.com$2"))
+            const res: Response = await fetch(`https://api.fxtwitter.com/2/status/${word.match(/\/status\/(.*)/)?.[1]}`)
             if (!res.ok) continue
             const data: resData = await res.json()
             
@@ -37,17 +37,17 @@ function invoke(client: Client) {
             const section: SectionBuilder = new SectionBuilder()
                 .addTextDisplayComponents(
                     new TextDisplayBuilder()
-                        .setContent(bold(`${data.tweet.author.name} (${data.tweet.author.screen_name})`)),
+                        .setContent(bold(`${data.status.author.name} (${data.status.author.screen_name})`)),
                 )
                 .setThumbnailAccessory(
                     new ThumbnailBuilder()
-                        .setURL(data.tweet.author.avatar_url)
+                        .setURL(data.status.author.avatar_url)
                 )
 
-            if (data.tweet.text !== "") {
+            if (data.status.text !== "") {
                 section.addTextDisplayComponents(
                     new TextDisplayBuilder()
-                        .setContent(data.tweet.text),
+                        .setContent(data.status.text),
                 )
             }
 
@@ -55,10 +55,10 @@ function invoke(client: Client) {
                 new SeparatorBuilder()
             )
 
-            if (data.tweet.media) {
+            if (data.status.media && data.status.media.all) {
                 const gallery: MediaGalleryBuilder = new MediaGalleryBuilder()
 
-                data.tweet.media.all.forEach(media => {
+                data.status.media.all.forEach(media => {
                     gallery.addItems(new MediaGalleryItemBuilder().setURL(media.url))
                 })
 
@@ -72,7 +72,7 @@ function invoke(client: Client) {
                     new ButtonBuilder()
                         .setLabel("Open Tweet")
                         .setStyle(ButtonStyle.Link)
-                        .setURL(data.tweet.url)
+                        .setURL(data.status.url)
                 ))
 
             await message.suppressEmbeds(true)
