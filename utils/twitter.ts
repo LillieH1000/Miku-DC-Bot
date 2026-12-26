@@ -24,10 +24,10 @@ function invoke(client: Client) {
         const messageContent: string = message.content.replace(/(\r|\n|\r\n|<|>)/gm, " ")
     
         for (const word of messageContent.split(" ")) {
-            const rx: RegExp = /^(.*?)(?:fxtwitter|twitter|vxtwitter|x)\.com(\/[^\/\s?#]+)?\/status\/(.*)/gm
+            const rx: RegExp = /^(.*?)(?:fxtwitter|twitter|vxtwitter|x)\.com\/([^\/\s?#]+)?\/status\/([^\/\s?#]+)?/m
             if (!word.match(rx)) continue
 
-            const res: Response = await fetch(`https://api.fxtwitter.com/2/status/${word.match(/\/status\/(.*)/)?.[1]}`)
+            const res: Response = await fetch(`https://api.fxtwitter.com/2/status/${word.match(rx)?.[3]}`)
             if (!res.ok) continue
             const data: resData = await res.json()
             
